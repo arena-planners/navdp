@@ -1,0 +1,11 @@
+files:
+  - repo: InternRobotics/X-NavDP
+    filename: navdp_pretrain.ckpt
+    revision: 7cee38a8d8308874d2b8488783c612f42060ac41
+    dest: model/navdp_pretrain.ckpt
+    sha256: 3bb3ad4ab241e857bb57a4021cc6aab76d5263e81fbf80298d579053ef011947
+  - repo: InternRobotics/X-NavDP
+    filename: x-navdp_posttrain.ckpt
+    revision: 7cee38a8d8308874d2b8488783c612f42060ac41
+    dest: model/x-navdp_posttrain.ckpt
+    sha256: 267089a81bbbe7a913debda6603f3f1b66a79520370ce953b2d888d793b89f24

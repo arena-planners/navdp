@@ -1,0 +1,64 @@
+action_type: waypoints
+rate_hz: 5
+sensor_needs: [image, depth]
+controls_orientation: false
+goal_inputs: [pose]
+signals: []
+
+chunk:
+  execute_s: 0.2
+  lookahead_m: 0.3
+  speed_mps: 0.5
+
+depends:
+  global_plan: true
+
+config:
+  variant: navdp
+  device: auto
+  seed: 0
+  stop_threshold: -3.0
+  embodiment: wheeled
+  flip_pause_s: 1.5
+
+observations:
+  aliases: {}
+
+  datasources:
+    robot_pose:
+      type: RobotPoseTFGenerator
+      params: {}
+
+    rgb:
+      type: sensor_msgs/Image
+      params:
+        sensor: image
+
+    depth:
+      type: sensor_msgs/Image
+      params:
+        sensor: depth
+
+    robot_pose_from_tf:
+      type: RobotPoseTFGenerator
+      params: {}
+
+    goal_pose:
+      type: geometry_msgs/PoseStamped
+      params:
+        topic: goal_pose
+
+    global_plan:
+      type: nav_msgs/Path
+      params:
+        topic: plan
+
+    costmap:
+      type: nav_msgs/OccupancyGrid
+      params:
+        topic: global_costmap/costmap
+
+    subgoal:
+      type: SubgoalGenerator
+      params:
+        lookahead: 6.0
